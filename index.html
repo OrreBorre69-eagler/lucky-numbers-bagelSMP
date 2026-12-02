@@ -4,9 +4,143 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lucky Numbers</title>
+<title>Lucky Numbers - Host Edition</title>
+
 <style>
- 
+*{box-sizing:border-box}
+
+body{
+ background:radial-gradient(circle,#263653,#101522);
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ padding:20px;
+ margin:0;
+}
+
+h1{
+ color:#f6c85f;
+ font-size:45px;
+ margin-bottom:5px;
+}
+
+.subtitle{color:#aab5c8}
+
+.players{
+ display:flex;
+ justify-content:center;
+ gap:20px;
+ flex-wrap:wrap;
+ margin:30px auto;
+}
+
+.player{
+ background:#1b2940;
+ border:2px solid #40516d;
+ border-radius:18px;
+ padding:22px;
+ width:280px;
+}
+
+.host{border-color:#e8b94f}
+
+input{
+ background:#101522;
+ color:white;
+ border:1px solid #536078;
+ padding:12px;
+ border-radius:9px;
+ text-align:center;
+ width:90%;
+ font-size:16px;
+ margin:6px 0;
+}
+
+.number{
+ font-size:85px;
+ font-weight:bold;
+ color:#f6c85f;
+ margin:15px;
+ min-height:100px;
+}
+
+.coins{
+ color:#46d39a;
+ font-size:21px;
+ font-weight:bold;
+}
+
+button{
+ background:#f6c85f;
+ color:#191919;
+ border:0;
+ border-radius:12px;
+ padding:15px 28px;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:10px;
+}
+
+button:hover{background:#ffdf8a}
+button:disabled{opacity:.5;cursor:wait}
+
+#status{
+ font-size:20px;
+ font-weight:bold;
+ min-height:35px;
+ margin:20px;
+}
+
+.pot{
+ color:#f6c85f;
+ font-size:23px;
+ font-weight:bold;
+ margin:15px;
+}
+
+.bet-label{
+ color:#aab5c8;
+ font-size:13px;
+ margin-top:12px;
+}
+
+table{
+ margin:20px auto;
+ border-collapse:collapse;
+ width:min(700px,100%);
+}
+
+td,th{
+ padding:10px;
+ border-bottom:1px solid #40516d;
+}
+
+th{color:#f6c85f}
+
+.spin{animation:spin .12s infinite}
+
+@keyframes spin{
+ 50%{transform:translateY(5px);filter:blur(2px)}
+}
+
+.reveal{animation:reveal .5s ease-out}
+
+@keyframes reveal{
+ 0%{transform:scale(.3);opacity:0}
+ 70%{transform:scale(1.25)}
+ 100%{transform:scale(1);opacity:1}
+}
+
+.win{
+ color:#46d39a;
+ animation:win .7s ease-in-out infinite alternate;
+}
+
+@keyframes win{
+ to{transform:scale(1.12)}
+}
+
 .winner-box{
  display:none;
  background:linear-gradient(135deg,#263653,#172235);
@@ -42,173 +176,255 @@
  100%{transform:scale(1);opacity:1}
 }
 
-*{box-sizing:border-box}
-body{background:radial-gradient(circle,#263653,#101522);color:white;font-family:Arial;text-align:center;padding:20px;margin:0}
-h1{color:#f6c85f;font-size:45px}
-.subtitle{color:#aab5c8}
-.players{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:30px auto}
-.player{background:#1b2940;border:2px solid #40516d;border-radius:18px;padding:22px;width:280px}
-.host{border-color:#e8b94f}
-input{background:#101522;color:white;border:1px solid #536078;padding:12px;border-radius:9px;text-align:center;width:90%;font-size:16px;margin:6px 0}
-.number{font-size:85px;font-weight:bold;color:#f6c85f;margin:15px;min-height:100px}
-.coins{color:#46d39a;font-size:21px;font-weight:bold}
-button{background:#f6c85f;color:#191919;border:0;border-radius:12px;padding:15px 28px;font-size:17px;font-weight:bold;cursor:pointer;margin:10px}
-button:disabled{opacity:.5}
-#status{font-size:23px;font-weight:bold;min-height:35px;margin:20px}
-.pot{color:#f6c85f;font-size:23px;font-weight:bold;margin:15px}
-table{margin:20px auto;border-collapse:collapse;width:min(700px,100%)}
-td,th{padding:10px;border-bottom:1px solid #40516d}
-th{color:#f6c85f}
-.spin{animation:spin .12s infinite}
-@keyframes spin{50%{transform:translateY(5px);filter:blur(2px)}}
-.reveal{animation:reveal .5s ease-out}
-@keyframes reveal{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
-.win{color:#46d39a;animation:win .7s ease-in-out infinite alternate}
-@keyframes win{to{transform:scale(1.12)}}
-@media(max-width:600px){h1{font-size:35px}.player{width:100%;max-width:330px}}
+@media(max-width:600px){
+ h1{font-size:35px}
+ .player{width:100%;max-width:330px}
+}
 </style>
 </head>
+
 <body>
 
 <h1>LUCKY NUMBERS</h1>
+<div class="subtitle">
+ HOST EDITION · THE ULTIMATE NUMBER GAME
+</div>
 
 <div class="players">
+
 <div class="player host">
-<h2>HOST</h2>
+<h2>👑 HOST</h2>
+
 <div class="number" id="a">?</div>
+
+<div class="coins">
+Unlimited balance
+</div>
 </div>
 
 <div class="player">
-<h2>PLAYER 2</h2>
+<h2>🎮 PLAYER 2</h2>
+
 <input id="gn" value="Player 2" placeholder="Player name">
+
 <div class="number" id="b">?</div>
-<div class="coins">Player Wins: $<span id="gc">0</span></div>
-<p>BET AMOUNT ($)</p>
-<input type="number" id="gb" value="10" min="0.01" step="any">
-</div>
+
+<div class="coins">
+Player's virtual winnings: $<span id="gc">0</span>
 </div>
 
-<div class="pot">POT: $<span id="pot">0</span></div>
-<button id="start" onclick="play()">START ROUND</button>
- <div class="winner-box" id="winnerBox">
+<div class="bet-label">BET AMOUNT ($)</div>
+
+<input
+ type="number"
+ id="gb"
+ value="10"
+ min="0.01"
+ step="any"
+ placeholder="Enter bet"
+>
+</div>
+
+</div>
+
+<div class="pot">
+POT: $<span id="pot">0</span>
+</div>
+
+<button id="start" onclick="play()">
+START ROUND
+</button>
+
+<div class="winner-box" id="winnerBox">
  <div class="winner-title" id="winnerTitle"></div>
  <div class="winner-prize" id="winnerPrize"></div>
 </div>
+
 <div id="status">Waiting for host...</div>
 
 <h2>ROUND HISTORY</h2>
+
 <table>
-<thead><tr><th>Round</th><th>Host</th><th>Player</th><th>Winner</th><th>Bet</th></tr></thead>
+<thead>
+<tr>
+<th>Round</th>
+<th>Host</th>
+<th>Player</th>
+<th>Winner</th>
+<th>Bet</th>
+</tr>
+</thead>
+
 <tbody id="history"></tbody>
 </table>
 
-<button onclick="resetGame()">RESET GAME</button>
-<p style="color:#aab5c8;font-size:12px">Virtual money only. No real money is used.</p>
+<button onclick="resetGame()">
+RESET GAME
+</button>
+
+<p style="color:#aab5c8;font-size:12px">
+Virtual money only. No real money is used.
+</p>
 
 <script>
-let gc=0,round=0,busy=false;
+
+let gc=0;
+let round=0;
+let busy=false;
+
 const el=id=>document.getElementById(id);
 
 function play(){
+
  if(busy)return;
+
  el("winnerBox").className="winner-box";
+
  const bet=Number(el("gb").value);
 
  if(!Number.isFinite(bet)||bet<=0){
-  el("winnerBox").className="winner-box show";
-
-if(hostWon){
- el("winnerTitle").textContent=
- a===b?"TIE! HOST WINS!":"HOST WINS!";
- el("winnerPrize").textContent=
- "THE PLAYER LOSES $"+bet;
-}else{
- el("winnerTitle").textContent=
- winner.toUpperCase()+" WINS!";
- el("winnerPrize").textContent=
- "PLAYER WINS $"+(bet*2)+"!";
-}
-
-el("status").textContent="ROUND "+round+" COMPLETE!";
+  el("status").textContent="Enter a valid bet!";
   return;
  }
 
  busy=true;
  el("start").disabled=true;
+
  el("pot").textContent=bet;
+
  el("a").className="number spin";
  el("b").className="number spin";
+
  el("status").textContent="The numbers are rolling...";
 
  let ticks=0;
+
  const animation=setInterval(()=>{
+
   el("a").textContent=Math.floor(Math.random()*9)+1;
   el("b").textContent=Math.floor(Math.random()*9)+1;
+
   ticks++;
 
   if(ticks>=18){
    clearInterval(animation);
    finishRound(bet);
   }
+
  },100);
+
 }
 
 function finishRound(bet){
+
  const a=Math.floor(Math.random()*9)+1;
  const b=Math.floor(Math.random()*9)+1;
 
  el("a").className="number reveal";
  el("b").className="number reveal";
+
  el("a").textContent=a;
  el("b").textContent=b;
 
  setTimeout(()=>{
-  let winner,hostWon;
+
+  let winner;
+  let hostWon;
 
   if(a>=b){
+
    winner="HOST";
    hostWon=true;
+
   }else{
+
    winner=el("gn").value.trim()||"Player 2";
    hostWon=false;
+
    gc+=bet*2;
+
   }
 
   el("gc").textContent=gc;
+
   el("a").className="number"+(hostWon?" win":"");
   el("b").className="number"+(!hostWon?" win":"");
 
-  el("status").textContent=a===b?"TIE! HOST WINS!":winner.toUpperCase()+" WINS!";
-
   round++;
+
+  el("winnerBox").className="winner-box show";
+
+  if(hostWon){
+
+   el("winnerTitle").textContent=
+    a===b?"TIE! HOST WINS!":"HOST WINS!";
+
+   el("winnerPrize").textContent=
+    "PLAYER LOSES $"+bet;
+
+  }else{
+
+   el("winnerTitle").textContent=
+    winner.toUpperCase()+" WINS!";
+
+   el("winnerPrize").textContent=
+    "PLAYER WINS $"+(bet*2)+"!";
+
+  }
+
+  el("status").textContent="ROUND "+round+" COMPLETE!";
+
   const tr=document.createElement("tr");
+
   [round,a,b,winner,"$"+bet].forEach(value=>{
+
    const td=document.createElement("td");
    td.textContent=value;
    tr.appendChild(td);
+
   });
+
   el("history").prepend(tr);
+
   el("pot").textContent="0";
+
   busy=false;
   el("start").disabled=false;
+
  },900);
+
 }
 
 function resetGame(){
+
  if(busy)return;
+
  if(!confirm("Reset game and winnings?"))return;
- gc=0;round=0;
+
+ gc=0;
+ round=0;
+
  el("gc").textContent="0";
+
  el("a").textContent="?";
  el("b").textContent="?";
+
  el("a").className="number";
  el("b").className="number";
+
  el("pot").textContent="0";
  el("history").innerHTML="";
+
+ el("winnerBox").className="winner-box";
+ el("winnerTitle").textContent="";
+ el("winnerPrize").textContent="";
+
  el("status").textContent="Waiting for host...";
+
 }
 
 </script>
+
 </body>
 </html>
 
