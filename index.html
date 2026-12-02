@@ -6,6 +6,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lucky Numbers</title>
 <style>
+ 
+.winner-box{
+ display:none;
+ background:linear-gradient(135deg,#263653,#172235);
+ border:3px solid #f6c85f;
+ border-radius:20px;
+ padding:30px 15px;
+ width:min(600px,95%);
+ margin:25px auto;
+ box-shadow:0 0 35px #f6c85f55;
+}
+
+.winner-box.show{
+ display:block;
+ animation:winnerReveal .7s ease-out;
+}
+
+.winner-title{
+ color:#f6c85f;
+ font-size:clamp(35px,8vw,65px);
+ font-weight:900;
+}
+
+.winner-prize{
+ color:#46d39a;
+ font-size:clamp(25px,6vw,42px);
+ font-weight:bold;
+ margin-top:12px;
+}
+
+@keyframes winnerReveal{
+ 0%{transform:scale(.3);opacity:0}
+ 70%{transform:scale(1.12)}
+ 100%{transform:scale(1);opacity:1}
+}
+
 *{box-sizing:border-box}
 body{background:radial-gradient(circle,#263653,#101522);color:white;font-family:Arial;text-align:center;padding:20px;margin:0}
 h1{color:#f6c85f;font-size:45px}
@@ -35,20 +71,18 @@ th{color:#f6c85f}
 <body>
 
 <h1>LUCKY NUMBERS</h1>
-<div class="subtitle">HOST EDITION · THE ULTIMATE NUMBER GAME</div>
 
 <div class="players">
 <div class="player host">
 <h2>HOST</h2>
 <div class="number" id="a">?</div>
-<div class="coins">Unlimited balance</div>
 </div>
 
 <div class="player">
 <h2>PLAYER 2</h2>
 <input id="gn" value="Player 2" placeholder="Player name">
 <div class="number" id="b">?</div>
-<div class="coins">Player's virtual winnings: $<span id="gc">0</span></div>
+<div class="coins">Player Wins: $<span id="gc">0</span></div>
 <p>BET AMOUNT ($)</p>
 <input type="number" id="gb" value="10" min="0.01" step="any">
 </div>
@@ -56,6 +90,10 @@ th{color:#f6c85f}
 
 <div class="pot">POT: $<span id="pot">0</span></div>
 <button id="start" onclick="play()">START ROUND</button>
+ <div class="winner-box" id="winnerBox">
+ <div class="winner-title" id="winnerTitle"></div>
+ <div class="winner-prize" id="winnerPrize"></div>
+</div>
 <div id="status">Waiting for host...</div>
 
 <h2>ROUND HISTORY</h2>
@@ -73,10 +111,25 @@ const el=id=>document.getElementById(id);
 
 function play(){
  if(busy)return;
+ el("winnerBox").className="winner-box";
  const bet=Number(el("gb").value);
 
  if(!Number.isFinite(bet)||bet<=0){
-  el("status").textContent="Enter a valid bet!";
+  el("winnerBox").className="winner-box show";
+
+if(hostWon){
+ el("winnerTitle").textContent=
+ a===b?"TIE! HOST WINS!":"HOST WINS!";
+ el("winnerPrize").textContent=
+ "THE PLAYER LOSES $"+bet;
+}else{
+ el("winnerTitle").textContent=
+ winner.toUpperCase()+" WINS!";
+ el("winnerPrize").textContent=
+ "PLAYER WINS $"+(bet*2)+"!";
+}
+
+el("status").textContent="ROUND "+round+" COMPLETE!";
   return;
  }
 
